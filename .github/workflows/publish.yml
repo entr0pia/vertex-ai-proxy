@@ -112,7 +112,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     environment:
-      name: pypi
+      name: ${{ inputs.target == 'vertext-ai-proxy-legacy-0.5.2' && 'pypi-legacy' || 'pypi' }}
       url: ${{ inputs.target == 'vertext-ai-proxy-legacy-0.5.2' && 'https://pypi.org/p/vertext-ai-proxy' || 'https://pypi.org/p/vertex-ai-proxy' }}
     permissions:
       id-token: write # 必填：用于 PyPI Trusted Publishing (OIDC 免密发布)
