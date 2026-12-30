@@ -1,13 +1,13 @@
 # AGENTS.md
 
-> Developer and AI Agent technical guide for `Vertext-AI-Proxy`.
+> Developer and AI Agent technical guide for `Vertex-AI-Proxy`.
 > Follows the public guidance at [agents.md](https://agents.md/).
 
 ---
 
 ## 1. Project Overview
 
-`Vertext-AI-Proxy` is a lightweight, asynchronous reverse proxy that translates Google Cloud Vertex AI's OpenAI-compatible endpoint (`https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/endpoints/openapi`) into standard static OpenAI API Key authentication.
+`Vertex-AI-Proxy` is a lightweight, asynchronous reverse proxy that translates Google Cloud Vertex AI's OpenAI-compatible endpoint (`https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/endpoints/openapi`) into standard static OpenAI API Key authentication.
 
 ### Core Functionality
 - **Auth Translation**: Intercepts downstream OpenAI client requests authenticated with static API keys (`Authorization: Bearer <key>`) and proxies them to Vertex AI using short-lived Google Cloud OAuth 2.0 Bearer tokens derived from a Google Service Account JSON.
@@ -34,7 +34,7 @@
 ## 2. Repository Structure
 
 ```text
-Vertext-AI-Proxy/
+Vertex-AI-Proxy/
 ├── .gitignore                   # Excludes credentials, *.json, config.local.yaml
 ├── .python-version              # Python version lock (3.11)
 ├── pyproject.toml               # Dependencies managed via uv
@@ -47,7 +47,7 @@ Vertext-AI-Proxy/
 │   ├── specs/                   # Canonical system specifications (e.g., openai-proxy)
 │   └── changes/archive/         # Archived changesets (e.g. 2026-10-27-01-vertex-openai-proxy)
 ├── src/
-│   └── vertext_ai_proxy/
+│   └── vertex_ai_proxy/
 │       ├── __init__.py
 │       ├── cli.py               # Standalone CLI interface (vap init, vap run)
 │       ├── main.py              # CLI server startup runner
@@ -154,7 +154,7 @@ Ensure `config.local.yaml` specifies:
 ### Running the Server
 Always set `PYTHONUTF8=1` on Windows when running via uv:
 ```powershell
-$env:PYTHONUTF8=1; uv run python -m vertext_ai_proxy.app
+$env:PYTHONUTF8=1; uv run python -m vertex_ai_proxy.app
 ```
 By default, the server binds to `http://127.0.0.1:8766`.
 
@@ -186,7 +186,7 @@ $env:PYTHONUTF8=1; uv run pytest tests/test_proxy.py
 - Mock upstream Google Cloud HTTP calls using `unittest.mock.AsyncMock` on `httpx.AsyncClient`. Do NOT make unmocked external requests inside `tests/`.
 
 ### End-to-End (E2E) Live Testing
-- For real upstream integration testing, launch the proxy server with local credentials (`vap run` or `$env:PYTHONUTF8=1; uv run python -m vertext_ai_proxy.app`) and execute live requests against `http://127.0.0.1:8766/v1` using the official `openai.OpenAI` SDK (with `http_client=openai.DefaultHttpxClient(trust_env=False, timeout=60.0)` on Windows to avoid local proxy latency) inside a scratch script (`<conversation-id>/scratch/test_e2e_openai_sdk.py`).
+- For real upstream integration testing, launch the proxy server with local credentials (`vap run` or `$env:PYTHONUTF8=1; uv run python -m vertex_ai_proxy.app`) and execute live requests against `http://127.0.0.1:8766/v1` using the official `openai.OpenAI` SDK (with `http_client=openai.DefaultHttpxClient(trust_env=False, timeout=60.0)` on Windows to avoid local proxy latency) inside a scratch script (`<conversation-id>/scratch/test_e2e_openai_sdk.py`).
 - Verify health (`/healthz`), models (`/v1/models`), chat completions (`/v1/chat/completions`), embeddings (`/v1/embeddings`), and Responses API (`/v1/responses`) against actual Vertex AI upstream endpoints.
 
 ---

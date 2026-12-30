@@ -1,7 +1,7 @@
 from pathlib import Path
 from pydantic import ValidationError
 import pytest
-from vertext_ai_proxy.config import (
+from vertex_ai_proxy.config import (
     AppConfig,
     ServerConfig,
     ProxyConfig,

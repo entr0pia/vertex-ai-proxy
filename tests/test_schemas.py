@@ -1,6 +1,6 @@
 import pytest
 from pydantic import ValidationError
-from vertext_ai_proxy.schemas.embeddings import (
+from vertex_ai_proxy.schemas.embeddings import (
     EmbeddingRequest,
     EmbeddingResponse,
     EmbeddingObject,

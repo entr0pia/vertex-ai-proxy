@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines the runtime architecture, configuration, security guardrails, upstream authentication, transport behavior, observability, health reporting, versioning, and CLI scaffolding for `Vertext-AI-Proxy`.
+Defines the runtime architecture, configuration, security guardrails, upstream authentication, transport behavior, observability, health reporting, versioning, and CLI scaffolding for `Vertex-AI-Proxy`.
 
 ## Requirements
 
@@ -78,8 +78,8 @@ The proxy SHALL expose `GET /healthz`, resolve its runtime version dynamically, 
 - **THEN** it logs `Vertex AI OpenAI Proxy v<version> started` (including `verbosity` when greater than `0`) and launches a background warmup task fetching the OAuth token and model list without crashing startup if warmup fails
 
 #### Scenario: Dynamic version resolution priority
-- **WHEN** `vertext_ai_proxy._version` resolves `__version__`
-- **THEN** it prefers `project.version` from the source tree's `pyproject.toml` when matching `vertext-ai-proxy`, falls back to `importlib.metadata.version("vertext-ai-proxy")`, and finally returns `"0.0.0.dev0"` if unavailable
+- **WHEN** `vertex_ai_proxy._version` resolves `__version__`
+- **THEN** it prefers `project.version` from the source tree's `pyproject.toml` when matching `vertex-ai-proxy`, falls back to `importlib.metadata.version("vertex-ai-proxy")`, and finally returns `"0.0.0.dev0"` if unavailable
 
 ### Requirement: Unbuffered SSE Transport
 The proxy SHALL request identity encoding and consume upstream SSE streams incrementally without buffering or leaking compressed payloads to clients.

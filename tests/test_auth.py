@@ -3,8 +3,8 @@ from datetime import datetime, timedelta, timezone
 from unittest.mock import MagicMock
 import pytest
 from google.oauth2 import service_account
-from vertext_ai_proxy.auth import GCPTokenManager
-from vertext_ai_proxy.config import GCPConfig
+from vertex_ai_proxy.auth import GCPTokenManager
+from vertex_ai_proxy.config import GCPConfig
 
 
 def create_mock_credentials(

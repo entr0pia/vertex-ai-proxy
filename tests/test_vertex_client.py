@@ -1,8 +1,8 @@
 from unittest.mock import MagicMock
 import httpx
 
-from vertext_ai_proxy.core.config import AppConfig, GCPConfig
-from vertext_ai_proxy.services.vertex_client import VertexClient
+from vertex_ai_proxy.core.config import AppConfig, GCPConfig
+from vertex_ai_proxy.services.vertex_client import VertexClient
 
 
 def _make_client(location: str = "global", project_id: str = "test-proj") -> VertexClient:

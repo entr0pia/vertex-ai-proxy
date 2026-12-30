@@ -2,8 +2,8 @@ import json
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 import pytest
-from vertext_ai_proxy.cli import build_parser, main
-from vertext_ai_proxy.core.templates import DEFAULT_CONFIG_TEMPLATE
+from vertex_ai_proxy.cli import build_parser, main
+from vertex_ai_proxy.core.templates import DEFAULT_CONFIG_TEMPLATE
 
 
 def test_cli_version_flag(capsys):
@@ -64,7 +64,7 @@ def test_vap_run_argument_parsing():
 
 
 @patch("uvicorn.run")
-@patch("vertext_ai_proxy.app.GCPTokenManager")
+@patch("vertex_ai_proxy.app.GCPTokenManager")
 def test_vap_run_execution(mock_tm_cls, mock_uvicorn_run, tmp_path: Path):
     mock_tm = MagicMock()
     mock_tm.project_id = "test-proj"
@@ -95,35 +95,35 @@ gcp:
 
 
 def test_resolve_version_prefers_source_pyproject(tmp_path: Path):
-    from vertext_ai_proxy._version import _resolve_version
+    from vertex_ai_proxy._version import _resolve_version
 
     (tmp_path / "pyproject.toml").write_text(
-        '[project]\nname = "vertext-ai-proxy"\nversion = "9.9.9"\n',
+        '[project]\nname = "vertex-ai-proxy"\nversion = "9.9.9"\n',
         encoding="utf-8",
     )
-    fake_module = tmp_path / "src" / "vertext_ai_proxy" / "_version.py"
+    fake_module = tmp_path / "src" / "vertex_ai_proxy" / "_version.py"
     fake_module.parent.mkdir(parents=True)
     fake_module.touch()
 
-    with patch("vertext_ai_proxy._version.version", return_value="0.3.1"):
+    with patch("vertex_ai_proxy._version.version", return_value="0.3.1"):
         assert _resolve_version(fake_module) == "9.9.9"
 
 
 def test_resolve_version_falls_back_to_metadata_and_dev(tmp_path: Path):
     from importlib.metadata import PackageNotFoundError
-    from vertext_ai_proxy._version import _resolve_version
+    from vertex_ai_proxy._version import _resolve_version
 
     # Mismatched package name in pyproject.toml should ignore pyproject and fall back to metadata
     (tmp_path / "pyproject.toml").write_text(
         '[project]\nname = "other-pkg"\nversion = "8.8.8"\n',
         encoding="utf-8",
     )
-    fake_module = tmp_path / "lib" / "site-packages" / "vertext_ai_proxy" / "_version.py"
+    fake_module = tmp_path / "lib" / "site-packages" / "vertex_ai_proxy" / "_version.py"
     fake_module.parent.mkdir(parents=True)
     fake_module.touch()
 
-    with patch("vertext_ai_proxy._version.version", return_value="0.4.0"):
+    with patch("vertex_ai_proxy._version.version", return_value="0.4.0"):
         assert _resolve_version(fake_module) == "0.4.0"
 
-    with patch("vertext_ai_proxy._version.version", side_effect=PackageNotFoundError):
+    with patch("vertex_ai_proxy._version.version", side_effect=PackageNotFoundError):
         assert _resolve_version(fake_module) == "0.0.0.dev0"

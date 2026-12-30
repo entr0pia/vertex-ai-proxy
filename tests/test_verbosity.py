@@ -4,10 +4,10 @@ from unittest.mock import AsyncMock, MagicMock
 import httpx
 import pytest
 
-from vertext_ai_proxy.app import create_app
-from vertext_ai_proxy.cli import build_parser
-from vertext_ai_proxy.core.config import AppConfig, GCPConfig, ProxyConfig, ServerConfig
-from vertext_ai_proxy.core.verbosity import (
+from vertex_ai_proxy.app import create_app
+from vertex_ai_proxy.cli import build_parser
+from vertex_ai_proxy.core.config import AppConfig, GCPConfig, ProxyConfig, ServerConfig
+from vertex_ai_proxy.core.verbosity import (
     clamp_verbosity,
     configure_logging,
     create_httpx_event_hooks,
@@ -15,8 +15,8 @@ from vertext_ai_proxy.core.verbosity import (
     redact_headers,
     resolve_uvicorn_log_level,
 )
-from vertext_ai_proxy.services.model_service import ModelService
-from vertext_ai_proxy.services.vertex_client import VertexClient
+from vertex_ai_proxy.services.model_service import ModelService
+from vertex_ai_proxy.services.vertex_client import VertexClient
 
 
 def test_clamp_and_uvicorn_log_level():
@@ -33,10 +33,10 @@ def test_clamp_and_uvicorn_log_level():
 
 def test_configure_logging_levels():
     configure_logging("warning", verbosity=0)
-    assert logging.getLogger("vertext_ai_proxy").level == logging.WARNING
+    assert logging.getLogger("vertex_ai_proxy").level == logging.WARNING
 
     configure_logging("info", verbosity=1)
-    assert logging.getLogger("vertext_ai_proxy").level == logging.DEBUG
+    assert logging.getLogger("vertex_ai_proxy").level == logging.DEBUG
 
     configure_logging("info", verbosity=2)
     assert logging.getLogger("httpx").level == logging.INFO
@@ -126,7 +126,7 @@ async def test_httpx_event_hooks_levels(caplog):
 
     # Level 1: summary + error message, no headers, no 200 body
     caplog.clear()
-    with caplog.at_level(logging.DEBUG, logger="vertext_ai_proxy.trace"):
+    with caplog.at_level(logging.DEBUG, logger="vertex_ai_proxy.trace"):
         async with httpx.AsyncClient(
             transport=httpx.MockTransport(handler),
             event_hooks=create_httpx_event_hooks(1),
@@ -142,7 +142,7 @@ async def test_httpx_event_hooks_levels(caplog):
 
     # Level 2: redacted headers + error body
     caplog.clear()
-    with caplog.at_level(logging.DEBUG, logger="vertext_ai_proxy.trace"):
+    with caplog.at_level(logging.DEBUG, logger="vertex_ai_proxy.trace"):
         async with httpx.AsyncClient(
             transport=httpx.MockTransport(handler),
             event_hooks=create_httpx_event_hooks(2),
@@ -157,7 +157,7 @@ async def test_httpx_event_hooks_levels(caplog):
 
     # Level 3: request & response payloads; SSE not blocked/read
     caplog.clear()
-    with caplog.at_level(logging.DEBUG, logger="vertext_ai_proxy.trace"):
+    with caplog.at_level(logging.DEBUG, logger="vertex_ai_proxy.trace"):
         async with httpx.AsyncClient(
             transport=httpx.MockTransport(handler),
             event_hooks=create_httpx_event_hooks(3),
@@ -194,7 +194,7 @@ async def test_model_service_logs_upstream_error_message(caplog):
     client = VertexClient(config, mock_token_manager, mock_http_client)
     service = ModelService(client)
 
-    with caplog.at_level(logging.WARNING, logger="vertext_ai_proxy.services.model_service"):
+    with caplog.at_level(logging.WARNING, logger="vertex_ai_proxy.services.model_service"):
         resp = await service.get_models()
 
     assert resp.status_code == 200

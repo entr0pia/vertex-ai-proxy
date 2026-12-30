@@ -7,16 +7,16 @@ import httpx
 from httpx import ASGITransport
 import pytest
 
-from vertext_ai_proxy.app import create_app
-from vertext_ai_proxy.core.config import AppConfig, GCPConfig, ProxyConfig
-from vertext_ai_proxy.schemas.responses import ResponseCreateRequest
-from vertext_ai_proxy.services.interactions_adapter import (
+from vertex_ai_proxy.app import create_app
+from vertex_ai_proxy.core.config import AppConfig, GCPConfig, ProxyConfig
+from vertex_ai_proxy.schemas.responses import ResponseCreateRequest
+from vertex_ai_proxy.services.interactions_adapter import (
     SKIP_THOUGHT_SIGNATURE_VALIDATOR,
     InteractionsSSETranslator,
     translate_interaction_to_openai_response,
     translate_request_to_interactions,
 )
-from vertext_ai_proxy.services.response_store import ResponseStore
+from vertex_ai_proxy.services.response_store import ResponseStore
 
 
 def _make_app(
@@ -1090,7 +1090,7 @@ def test_responses_explicit_interactions_mode_surfaces_403():
 
 
 def test_is_interactions_unsupported_model():
-    from vertext_ai_proxy.services.response_service import (
+    from vertex_ai_proxy.services.response_service import (
         is_interactions_unsupported_model,
     )
 
@@ -1599,7 +1599,7 @@ def test_responses_interactions_recovers_thought_signature_via_get():
 
 
 def test_interactions_thought_signature_does_not_leak_across_steps():
-    from vertext_ai_proxy.services.interactions_adapter import extract_interaction_call_metadata
+    from vertex_ai_proxy.services.interactions_adapter import extract_interaction_call_metadata
 
     interaction = {
         "id": "ChA_multi",

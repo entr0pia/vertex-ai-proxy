@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines the OpenAI-compatible HTTP endpoints, request/response translations, model naming rules, thinking-summary normalization, and backend routing contracts exposed by `Vertext-AI-Proxy`.
+Defines the OpenAI-compatible HTTP endpoints, request/response translations, model naming rules, thinking-summary normalization, and backend routing contracts exposed by `Vertex-AI-Proxy`.
 
 ## Requirements
 

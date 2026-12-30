@@ -7,8 +7,8 @@ from fastapi.testclient import TestClient
 import httpx
 import pytest
 
-from vertext_ai_proxy.app import create_app
-from vertext_ai_proxy.core.config import AppConfig, GCPConfig, ProxyConfig
+from vertex_ai_proxy.app import create_app
+from vertex_ai_proxy.core.config import AppConfig, GCPConfig, ProxyConfig
 
 
 def _make_client(mock_http: MagicMock) -> TestClient:

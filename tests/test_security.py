@@ -1,8 +1,8 @@
 import pytest
 from fastapi import Depends, FastAPI
 from fastapi.testclient import TestClient
-from vertext_ai_proxy.config import AppConfig, ProxyConfig
-from vertext_ai_proxy.security import (
+from vertex_ai_proxy.config import AppConfig, ProxyConfig
+from vertex_ai_proxy.security import (
     APIKeyValidator,
     OpenAIAPIException,
     openai_exception_handler,

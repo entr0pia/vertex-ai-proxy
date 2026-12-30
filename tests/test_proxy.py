@@ -5,9 +5,9 @@ import pytest
 from fastapi.testclient import TestClient
 from google.oauth2 import service_account
 
-from vertext_ai_proxy.app import create_app
-from vertext_ai_proxy.auth import GCPTokenManager
-from vertext_ai_proxy.config import AppConfig, GCPConfig, ProxyConfig, ServerConfig
+from vertex_ai_proxy.app import create_app
+from vertex_ai_proxy.auth import GCPTokenManager
+from vertex_ai_proxy.config import AppConfig, GCPConfig, ProxyConfig, ServerConfig
 
 
 def create_mock_manager() -> GCPTokenManager:
@@ -185,7 +185,7 @@ async def test_chat_completions_streaming():
 
 
 def test_startup_logs_version_and_runs_warmup(caplog):
-    from vertext_ai_proxy._version import __version__
+    from vertex_ai_proxy._version import __version__
 
     config = AppConfig(
         server=ServerConfig(port=8766),
@@ -209,7 +209,7 @@ def test_startup_logs_version_and_runs_warmup(caplog):
         http_client=mock_client,
         warmup=True,
     )
-    with caplog.at_level("INFO", logger="vertext_ai_proxy"):
+    with caplog.at_level("INFO", logger="vertex_ai_proxy"):
         with TestClient(app) as client:
             # 触发一次健康检查确保事件循环推进完成后台预热
             res = client.get("/healthz")

@@ -7,15 +7,15 @@ from pydantic import ValidationError
 import pytest
 from google.oauth2 import service_account
 
-from vertext_ai_proxy.app import create_app
-from vertext_ai_proxy.core.auth import GCPTokenManager
-from vertext_ai_proxy.core.config import AppConfig, GCPConfig, ProxyConfig
-from vertext_ai_proxy.models import (
+from vertex_ai_proxy.app import create_app
+from vertex_ai_proxy.core.auth import GCPTokenManager
+from vertex_ai_proxy.core.config import AppConfig, GCPConfig, ProxyConfig
+from vertex_ai_proxy.models import (
     should_enable_thinking_summary,
     supports_thinking_summary,
 )
-from vertext_ai_proxy.schemas.responses import ResponseCreateRequest
-from vertext_ai_proxy.services.interactions_adapter import (
+from vertex_ai_proxy.schemas.responses import ResponseCreateRequest
+from vertex_ai_proxy.services.interactions_adapter import (
     translate_request_to_interactions,
 )
 

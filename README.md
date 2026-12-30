@@ -1,7 +1,7 @@
 # Vertex AI OpenAI Proxy
 
-[![PyPI version](https://img.shields.io/pypi/v/vertext-ai-proxy.svg)](https://pypi.org/project/vertext-ai-proxy/)
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://pypi.org/project/vertext-ai-proxy/)
+[![PyPI version](https://img.shields.io/pypi/v/vertex-ai-proxy.svg)](https://pypi.org/project/vertex-ai-proxy/)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://pypi.org/project/vertex-ai-proxy/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
 轻量级 Google Cloud Vertex AI（Gemini Enterprise Agent Platform）OpenAI 协议反向代理网关。
@@ -41,10 +41,10 @@ gcloud projects add-iam-policy-binding <YOUR_PROJECT_ID> \
 
 ```powershell
 # 1. 全局安装 CLI 工具（推荐使用 uv）
-uv tool install vertext-ai-proxy
+uv tool install vertex-ai-proxy
 
 # 或者使用 pip 全局安装：
-# pip install vertext-ai-proxy
+# pip install vertex-ai-proxy
 
 # 2. 在任意工作目录下一键初始化配置文件
 vap init
@@ -60,14 +60,15 @@ vap run
 > [!TIP]
 > **免安装运行（uvx）**：如果您不想全局安装，也可以通过 `uvx` 直接执行：
 > ```powershell
-> uvx vertext-ai-proxy vap init
-> uvx vertext-ai-proxy vap run
+> uvx vertex-ai-proxy vap init
+> uvx vertex-ai-proxy vap run
 > ```
 > **版本升级**：
 > ```powershell
-> uv tool upgrade vertext-ai-proxy
-> # 或 pip install --upgrade vertext-ai-proxy
+> uv tool upgrade vertex-ai-proxy
+> # 或 pip install --upgrade vertex-ai-proxy
 > ```
+> **旧包迁移**：旧包名`vertext-ai-proxy`已更名，请运行`uv tool uninstall vertext-ai-proxy; uv tool install vertex-ai-proxy`（或`pip uninstall -y vertext-ai-proxy; pip install vertex-ai-proxy`）。
 
 支持的 CLI 参数：
 - `vap init [-f/--force]`：在当前目录创建 `config.local.yaml`（带防误覆盖保护）。
@@ -86,7 +87,7 @@ vap run
 从 Google Cloud 控制台下载服务账号密钥 JSON，重命名为 `service_account.json` 放置在项目根目录：
 
 ```text
-Vertext-AI-Proxy/
+Vertex-AI-Proxy/
 ├── service_account.json    <-- 放置在此
 ├── config.example.yaml
 └── ...
@@ -137,7 +138,7 @@ gcp:
 使用 `uv` 启动服务：
 
 ```powershell
-$env:PYTHONUTF8=1; uv run python -m vertext_ai_proxy.app
+$env:PYTHONUTF8=1; uv run python -m vertex_ai_proxy.app
 ```
 
 启动成功后，终端将输出类似如下信息：

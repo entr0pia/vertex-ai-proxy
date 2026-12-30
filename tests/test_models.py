@@ -2,9 +2,9 @@ from unittest.mock import AsyncMock, MagicMock
 from fastapi.testclient import TestClient
 import httpx
 
-from vertext_ai_proxy.app import create_app
-from vertext_ai_proxy.core.config import AppConfig, GCPConfig, ProxyConfig
-from vertext_ai_proxy.models import normalize_model_name
+from vertex_ai_proxy.app import create_app
+from vertex_ai_proxy.core.config import AppConfig, GCPConfig, ProxyConfig
+from vertex_ai_proxy.models import normalize_model_name
 
 
 def _create_test_client_with_models(publisher_models: list[dict[str, str]]) -> TestClient:

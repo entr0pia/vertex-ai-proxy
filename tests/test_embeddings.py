@@ -4,10 +4,10 @@ from unittest.mock import AsyncMock, MagicMock
 from fastapi.testclient import TestClient
 import httpx
 import pytest
-from vertext_ai_proxy.app import create_app
-from vertext_ai_proxy.core.auth import GCPTokenManager
-from vertext_ai_proxy.core.config import AppConfig, GCPConfig, ProxyConfig, ServerConfig
-from vertext_ai_proxy.services.embedding_service import _format_embedding
+from vertex_ai_proxy.app import create_app
+from vertex_ai_proxy.core.auth import GCPTokenManager
+from vertex_ai_proxy.core.config import AppConfig, GCPConfig, ProxyConfig, ServerConfig
+from vertex_ai_proxy.services.embedding_service import _format_embedding
 
 
 @pytest.fixture
