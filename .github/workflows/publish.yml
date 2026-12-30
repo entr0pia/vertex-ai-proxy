@@ -7,14 +7,6 @@ on:
     tags:
       - "v*"
   workflow_dispatch:
-    inputs:
-      target:
-        description: "Package to build and publish"
-        type: choice
-        default: vertex-ai-proxy
-        options:
-          - vertex-ai-proxy
-          - vertext-ai-proxy-legacy-0.5.2
 
 jobs:
   build:
@@ -33,73 +25,10 @@ jobs:
         run: uv python install 3.11
 
       - name: Install dependencies and run tests
-        if: ${{ inputs.target != 'vertext-ai-proxy-legacy-0.5.2' }}
         run: uv run pytest -v
 
-      - name: Build wheel and sdist (vertex-ai-proxy)
-        if: ${{ inputs.target != 'vertext-ai-proxy-legacy-0.5.2' }}
+      - name: Build wheel and sdist
         run: uv build
-
-      - name: Build legacy redirect wheel and sdist (vertext-ai-proxy 0.5.2)
-        if: ${{ inputs.target == 'vertext-ai-proxy-legacy-0.5.2' }}
-        run: |
-          mkdir -p /tmp/legacy-pkg/src/vertext_ai_proxy dist
-          cat <<'EOF' > /tmp/legacy-pkg/pyproject.toml
-          [project]
-          name = "vertext-ai-proxy"
-          version = "0.5.2"
-          description = "Renamed to vertex-ai-proxy. Please install vertex-ai-proxy instead."
-          readme = "README.md"
-          license = "MIT"
-          authors = [
-              { name = "entr0pia", email = "30486766+entr0pia@users.noreply.github.com" },
-          ]
-          requires-python = ">=3.11"
-          dependencies = [
-              "vertex-ai-proxy>=0.6.0",
-          ]
-
-          [project.urls]
-          Homepage = "https://github.com/entr0pia/vertex-ai-proxy"
-          Repository = "https://github.com/entr0pia/vertex-ai-proxy"
-          Issues = "https://github.com/entr0pia/vertex-ai-proxy/issues"
-
-          [build-system]
-          requires = ["uv_build>=0.13.5,<0.14.0"]
-          build-backend = "uv_build"
-          EOF
-          cat <<'EOF' > /tmp/legacy-pkg/README.md
-          # vertext-ai-proxy (Renamed to `vertex-ai-proxy`)
-
-          `vertext-ai-proxy` has been renamed to **[`vertex-ai-proxy`](https://pypi.org/project/vertex-ai-proxy/)**.
-
-          This `0.5.2` release is a compatibility stub depending on `vertex-ai-proxy>=0.6.0`, with no console scripts registered to avoid conflicts.
-
-          ## Migrate
-
-          ```powershell
-          # uv tool
-          uv tool uninstall vertext-ai-proxy
-          uv tool install vertex-ai-proxy
-
-          # pip
-          pip uninstall -y vertext-ai-proxy
-          pip install vertex-ai-proxy
-          ```
-          EOF
-          cat <<'EOF' > /tmp/legacy-pkg/src/vertext_ai_proxy/__init__.py
-          """Compatibility stub for renamed package vertext-ai-proxy -> vertex-ai-proxy."""
-
-          import warnings
-
-          warnings.warn(
-              "'vertext-ai-proxy' has been renamed to 'vertex-ai-proxy'. "
-              "Please uninstall 'vertext-ai-proxy' and install 'vertex-ai-proxy' instead.",
-              DeprecationWarning,
-              stacklevel=2,
-          )
-          EOF
-          uv build /tmp/legacy-pkg --out-dir dist/
 
       - name: Store distribution packages
         uses: actions/upload-artifact@v4
@@ -112,8 +41,8 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     environment:
-      name: ${{ inputs.target == 'vertext-ai-proxy-legacy-0.5.2' && 'pypi-legacy' || 'pypi' }}
-      url: ${{ inputs.target == 'vertext-ai-proxy-legacy-0.5.2' && 'https://pypi.org/p/vertext-ai-proxy' || 'https://pypi.org/p/vertex-ai-proxy' }}
+      name: pypi
+      url: https://pypi.org/p/vertex-ai-proxy
     permissions:
       id-token: write # 必填：用于 PyPI Trusted Publishing (OIDC 免密发布)
     steps:
